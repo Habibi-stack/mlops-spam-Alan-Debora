@@ -25,14 +25,11 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
-          env:
-            - name: APP_ENV
-              value: "test"
-            - name: MODEL_VERSION
-              value: "v2"
-            # Em produção, substitua por um Secret do Kubernetes (secretKeyRef)
-            - name: API_KEY
-              value: "chave-ficticia-123"
+          envFrom:
+            - configMapRef:
+                name: spam-config
+            - secretRef:
+                name: spam-secrets
           resources:
             requests:
               cpu: "100m"

@@ -1,0 +1,1 @@
+﻿{"requisicoes":74,"erros_5xx":0,"latencia_media_ms":1.2}

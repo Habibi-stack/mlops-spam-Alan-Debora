@@ -78,3 +78,36 @@ Ao usar `scripts/verificar_saude.py --auto-restart`:
 1. O script atingir o limite máximo de reinícios e o serviço continuar fora do ar.
 2. Ocorrer `OOMKilled` ou `ImagePullBackOff` recorrente após `rollout undo`.
 3. `erros_5xx` continuar subindo mesmo com pods em estado `Running` e `Ready`.
+
+---
+
+## 5. Resposta a incidentes da Etapa 5
+
+### Triagem obrigatória
+
+Antes de agir, confirmar:
+
+- Quem está afetado e qual função deixou de funcionar.
+- Se o impacto está estável ou piorando.
+- Se houve deploy ou mudança de configuração recente.
+- A severidade: SEV1 crítico, SEV2 alto, SEV3 médio ou SEV4 baixo.
+
+### Primeira contenção
+
+- Nenhum pod pronto: verificar endpoints, logs anteriores e configuração.
+- Erros no `/predict`: comparar a versão atual com a versão anterior e revisar o histórico do Deployment.
+- Lentidão ou memória: verificar métricas, `describe pod` e eventos de OOMKilled.
+- Falha de configuração: restaurar o ConfigMap ou Secret correto. O rollback do Deployment não desfaz essas alterações.
+
+### Checklist de recuperação
+
+1. Confirmar impacto e severidade.
+2. Avisar a equipe com horário da próxima atualização.
+3. Decidir entre corrigir ou reverter.
+4. Executar o rollback ou restaurar a configuração.
+5. Validar `/health`, `/ready`, `/predict` e `/metrics`.
+6. Confirmar que os logs não mostram novos `ERROR`.
+7. Avisar que o incidente foi recuperado.
+8. Registrar a linha do tempo e abrir o pós-morte.
+
+Os procedimentos completos estão em [`docs/plano-rollback.md`](plano-rollback.md). Use [`docs/pos-morte-modelo.md`](pos-morte-modelo.md) para registrar causa raiz e ações com responsável e prazo.

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: spam-config
+  labels:
+    app: spam-service
+data:
+  APP_ENV: "test"
+  MODEL_VERSION: "v2"
+  MODEL_PATH: "/app/model/modelo.joblib"
+  LOG_LEVEL: "INFO"

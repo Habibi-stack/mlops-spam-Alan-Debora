@@ -217,8 +217,8 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 kubectl scale deployment spam-service --replicas=3
 kubectl set image deployment/spam-service api=spam-service:v2
 kubectl rollout status deployment/spam-service
-kubectl rollout history deployment/spam-service
-kubectl rollout undo deployment/spam-service
+kubectl rollout.history deployment/spam-service
+kubectl rollout.undo deployment/spam-service
 
 # Conferir CronJob e Jobs gerados
 kubectl get cronjobs
@@ -347,5 +347,32 @@ https://mlops-spam-alan-debora-1.onrender.com
 - **Interface Web:** https://mlops-spam-alan-debora-1.onrender.com/
 - **Saúde (Healthcheck):** https://mlops-spam-alan-debora-1.onrender.com/health
 - **Documentação Swagger:** https://mlops-spam-alan-debora-1.onrender.com/docs
+
+## Gestão de incidentes e rollback (Etapa 5)
+
+A preparação para incidentes está documentada em:
+
+- [`docs/plano-rollback.md`](docs/plano-rollback.md): gatilhos, papéis, comandos, validação e comunicação.
+- [`docs/pos-morte-modelo.md`](docs/pos-morte-modelo.md): modelo para resumo, linha do tempo, causa raiz e ações corretivas/preventivas.
+- [`docs/runbook.md`](docs/runbook.md): procedimento operacional de diagnóstico e recuperação.
+
+### Comandos essenciais de rollback
+
+```powershell
+kubectl rollout history deployment/spam-service
+kubectl rollout undo deployment/spam-service
+kubectl rollout status deployment/spam-service
+```
+
+Depois do rollback, validar:
+
+```powershell
+kubectl get pods -l app=spam-service
+kubectl get endpoints spam-service
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/ready
+```
+
+Observação: o rollback do Deployment não desfaz mudanças em ConfigMaps ou Secrets. Para falha de configuração, reaplique `k8s/configmap.yaml` ou `k8s/secret.yaml` e reinicie os pods.
 
 

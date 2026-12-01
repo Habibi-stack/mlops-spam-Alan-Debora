@@ -1,0 +1,1 @@
+﻿{"status":"ok","versao":"v2","ambiente":"test"}

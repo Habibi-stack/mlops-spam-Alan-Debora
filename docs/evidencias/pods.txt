@@ -1,0 +1,3 @@
+﻿NAME                            READY   STATUS    RESTARTS   AGE
+spam-service-59759d5bfb-kknb4   1/1     Running   0          3m33s
+spam-service-59759d5bfb-lkmlm   1/1     Running   0          3m39s
